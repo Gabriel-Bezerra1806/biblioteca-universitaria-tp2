@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+object "membro:Ator" as M
+object "tela:Main" as UI
+object "biblioteca:Biblioteca" as B
+object "livro:Livro" as L
+object "exemplar:Exemplar" as E
+M -- UI
+UI -- B
+B -- L
+L -- E
+M -> UI : 1: informar termo de pesquisa
+UI -> B : 2: consultarAcervo(termo)
+B -> B : 3: filtrar por título/autor/ISBN
+B -> UI : 4: retornar ArrayList<Livro>
+UI -> L : 5*: obter exemplares de cada livro
+UI -> E : 6*: verificar isDisponivel()
+UI -> M : 7: apresentar resultados e disponibilidade
+@enduml

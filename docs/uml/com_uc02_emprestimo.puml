@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+object "membro:Ator" as A
+object "bibliotecario:Ator" as Bib
+object "tela:Main" as UI
+object "biblioteca:Biblioteca" as B
+object "membro:Membro" as M
+object "exemplar:Exemplar" as E
+object "emprestimo:Emprestimo" as Emp
+A -- UI
+Bib -- UI
+UI -- B
+B -- M
+B -- E
+B -- Emp
+A -> UI : 1: solicitar empréstimo
+Bib -> UI : 2: confirmar/processar
+UI -> B : 3: registrarEmprestimo(matrícula, patrimônio, data)
+B -> M : 3.1: localizar membro
+B -> E : 3.2: localizar e verificar disponibilidade
+B -> B : 3.3: contar empréstimos ativos (máx. 3)
+B -> Emp : 3.4: criar empréstimo com prazo de 14 dias
+B -> E : 3.5: emprestar()
+B -> UI : 4: retornar empréstimo ou erro de regra
+UI -> A : 5: apresentar confirmação ou motivo do bloqueio
+@enduml

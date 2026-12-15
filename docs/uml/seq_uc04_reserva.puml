@@ -1,0 +1,22 @@
+@startuml
+actor Membro as Ator
+participant "Main" as UI
+participant "Biblioteca" as B
+participant "Livro" as L
+participant "Reserva" as R
+Ator -> UI: solicita reserva (matrícula, ISBN)
+UI -> B: reservarLivro(...)
+B -> B: buscarMembro(matrícula)
+B -> B: buscarLivro(ISBN)
+B -> L: getExemplares()
+L --> B: lista de exemplares
+B -> L: temExemplarDisponivel()
+alt há exemplar disponível
+ B --> UI: RegraNegocioException
+ UI --> Ator: informa que reserva não é permitida
+else todos emprestados
+ B -> R: new Reserva(L, M, data)
+ B --> UI: Reserva registrada
+ UI --> Ator: confirma reserva
+end
+@enduml

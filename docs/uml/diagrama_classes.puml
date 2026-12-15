@@ -1,0 +1,81 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+abstract class Membro {
+  - nome: String
+  - matricula: String
+  + Membro(nome, matricula)
+  + getNome(): String
+  + getMatricula(): String
+  + getTipo(): String
+}
+class Aluno { + getTipo(): String }
+class Professor { + getTipo(): String }
+class Funcionario { + getTipo(): String }
+class Livro {
+  - titulo: String
+  - autor: String
+  - isbn: String
+  - exemplares: ArrayList<Exemplar>
+  + adicionarExemplar(exemplar): void
+  + temExemplarDisponivel(): boolean
+}
+class Exemplar {
+  - codigoPatrimonio: String
+  - estadoConservacao: EstadoConservacao
+  - disponivel: boolean
+  + isDisponivel(): boolean
+  + emprestar(): void
+  + devolver(): void
+}
+class Emprestimo {
+  - dataRetirada: LocalDate
+  - prazoDevolucao: LocalDate
+  - dataDevolucao: LocalDate
+  + isAtivo(): boolean
+  + registrarDevolucao(data): long
+}
+class Reserva {
+  - dataReserva: LocalDate
+}
+class Multa {
+  - diasAtraso: long
+  + calcularValor(valorPorDia): double
+}
+class Biblioteca {
+  - livros: ArrayList<Livro>
+  - membros: ArrayList<Membro>
+  - emprestimos: ArrayList<Emprestimo>
+  - reservas: ArrayList<Reserva>
+  - multas: ArrayList<Multa>
+  - valorMultaPorDia: double
+  - multaConfigurada: boolean
+  + cadastrarLivro(livro): void
+  + cadastrarExemplar(isbn, patrimonio, estado): void
+  + cadastrarMembro(membro): void
+  + consultarAcervo(termo): ArrayList<Livro>
+  + registrarEmprestimo(matricula, patrimonio, data): Emprestimo
+  + registrarDevolucao(patrimonio, data): Multa
+  + reservarLivro(matricula, isbn, data): Reserva
+}
+enum EstadoConservacao { NOVO; BOM; REGULAR; DANIFICADO }
+class RegraNegocioException
+
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+Livro "1" *-- "0..*" Exemplar : possui
+Membro "1" -- "0..*" Emprestimo : realiza
+Exemplar "1" -- "0..*" Emprestimo : histórico
+Membro "1" -- "0..*" Reserva : solicita
+Livro "1" -- "0..*" Reserva : recebe
+Emprestimo "1" -- "0..1" Multa : pode gerar
+Biblioteca "1" o-- "0..*" Livro
+Biblioteca "1" o-- "0..*" Membro
+Biblioteca "1" o-- "0..*" Emprestimo
+Biblioteca "1" o-- "0..*" Reserva
+Biblioteca "1" o-- "0..*" Multa
+Exemplar --> EstadoConservacao
+Biblioteca ..> RegraNegocioException
+@enduml

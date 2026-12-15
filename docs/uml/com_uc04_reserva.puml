@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+object "membro:Ator" as A
+object "tela:Main" as UI
+object "biblioteca:Biblioteca" as B
+object "membro:Membro" as M
+object "livro:Livro" as L
+object "reserva:Reserva" as R
+A -- UI
+UI -- B
+B -- M
+B -- L
+B -- R
+A -> UI : 1: selecionar livro e solicitar reserva
+UI -> B : 2: reservarLivro(matrícula, ISBN, data)
+B -> M : 2.1: localizar membro
+B -> L : 2.2: localizar livro e consultar exemplares
+L -> B : 2.3: informar disponibilidade
+B -> R : 2.4: criar reserva se nenhum exemplar estiver disponível
+B -> UI : 3: retornar reserva ou erro de regra
+UI -> A : 4: confirmar reserva ou explicar bloqueio
+@enduml

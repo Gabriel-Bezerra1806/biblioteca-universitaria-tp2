@@ -1,0 +1,18 @@
+@startuml
+actor Membro as Ator
+participant "Main" as UI
+participant "Biblioteca" as B
+participant "Livro" as L
+participant "Exemplar" as E
+Ator -> UI: informa termo de pesquisa
+UI -> B: consultarAcervo(termo)
+B -> B: filtrar livros por título/autor/ISBN
+B --> UI: ArrayList<Livro>
+loop para cada livro encontrado
+  UI -> L: getExemplares()
+  L --> UI: exemplares
+  UI -> E: isDisponivel()
+  E --> UI: situação
+end
+UI --> Ator: exibe livros e disponibilidade
+@enduml

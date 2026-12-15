@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+object "bibliotecario:Ator" as Bib
+object "tela:Main" as UI
+object "biblioteca:Biblioteca" as B
+object "emprestimo:Emprestimo" as Emp
+object "exemplar:Exemplar" as E
+object "multa:Multa" as M
+Bib -- UI
+UI -- B
+B -- Emp
+Emp -- E
+B -- M
+Bib -> UI : 1: informar patrimônio
+UI -> B : 2: registrarDevolucao(patrimônio, data)
+B -> Emp : 2.1: localizar empréstimo ativo
+Emp -> Emp : 2.2: registrar data e calcular dias de atraso
+Emp -> E : 2.3: devolver()
+B -> M : 2.4*: criar multa se houver atraso
+UI -> M : 3*: calcularValor(valorPorDia) se tarifa configurada
+M -> UI : 4*: retornar valor ou exceção de tarifa ausente
+UI -> Bib : 5: confirmar devolução e eventual multa
+@enduml

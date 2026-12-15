@@ -1,0 +1,35 @@
+@startuml
+actor Bibliotecario
+participant "Main" as UI
+participant "Biblioteca" as B
+participant "Emprestimo" as Emp
+participant "Exemplar" as E
+participant "Multa" as M
+Bibliotecario -> UI: informa patrimônio do exemplar
+UI -> B: registrarDevolucao(patrimônio, data)
+B -> B: localizar empréstimo ativo
+alt empréstimo não encontrado
+ B --> UI: RegraNegocioException
+ UI --> Bibliotecario: informa ausência de empréstimo ativo
+else empréstimo encontrado
+ B -> Emp: registrarDevolucao(data)
+ Emp -> Emp: calcularDiasAtraso(data)
+ Emp -> E: devolver()
+ Emp --> B: dias de atraso
+ alt sem atraso
+  B --> UI: null (sem multa)
+  UI --> Bibliotecario: devolução sem multa
+ else com atraso
+  B -> M: new Multa(dias)
+  B --> UI: Multa
+  UI -> M: calcularValor(valorPorDia)
+  alt tarifa configurada
+   M --> UI: valor total
+   UI --> Bibliotecario: dias e valor da multa
+  else tarifa ausente
+   M --> UI: TarifaMultaNaoConfiguradaException
+   UI --> Bibliotecario: informa dias; valor depende de configuração
+  end
+ end
+end
+@enduml

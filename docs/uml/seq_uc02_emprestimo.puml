@@ -1,0 +1,31 @@
+@startuml
+actor Membro as Ator
+actor Bibliotecario
+participant "Main" as UI
+participant "Biblioteca" as B
+participant "Membro" as M
+participant "Exemplar" as E
+participant "Emprestimo" as Emp
+Ator -> UI: solicita empréstimo (matrícula, patrimônio)
+Bibliotecario -> UI: confirma/processa solicitação
+UI -> B: registrarEmprestimo(...)
+B -> B: buscarMembro(matrícula)
+B -> B: buscarExemplar(patrimônio)
+B -> B: contar empréstimos ativos do membro
+alt membro não cadastrado / limite atingido
+ B --> UI: RegraNegocioException
+ UI --> Ator: informa bloqueio
+else exemplar indisponível
+ B -> E: isDisponivel()
+ E --> B: false
+ B --> UI: RegraNegocioException
+ UI --> Ator: informa indisponibilidade
+else operação permitida
+ B -> E: isDisponivel()
+ E --> B: true
+ B -> Emp: new Emprestimo(E, M, hoje)
+ B -> E: emprestar()
+ B --> UI: empréstimo + prazo de 14 dias
+ UI --> Ator: confirma retirada e vencimento
+end
+@enduml
